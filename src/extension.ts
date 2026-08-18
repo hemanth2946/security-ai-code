@@ -80,6 +80,14 @@ class ChatViewProvider implements vscode.WebviewViewProvider {
           </style>
         </head>
         <body>
+          <div id="emptyState" style="flex:1; display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; padding:24px; color: var(--vscode-descriptionForeground);">
+            <div style="font-size:40px; margin-bottom:12px;">🛡️</div>
+            <div style="font-size:14px; line-height:1.5;">Ask me anything about your code.<br/>I'm not connected to a backend yet — this is a UI preview.</div>
+          </div>
+          <div id="tipCard" style="margin:8px 12px; padding:10px 12px; border:1px solid var(--vscode-panel-border); border-radius:6px; background: var(--vscode-editorWidget-background); display:flex; justify-content:space-between; align-items:flex-start; font-size:12px; color: var(--vscode-descriptionForeground);">
+            <div>More features are coming soon — file context, edits, and terminal access.</div>
+            <button id="closeTip" style="background:transparent; border:none; color: var(--vscode-descriptionForeground); cursor:pointer; font-size:14px; margin-left:8px; padding:0;">×</button>
+          </div>
           <div id="messages"></div>
           <div id="inputBar">
             <textarea id="input" rows="2" placeholder="Type your message..."></textarea>
@@ -91,8 +99,16 @@ class ChatViewProvider implements vscode.WebviewViewProvider {
             const messages = document.getElementById('messages');
             const input = document.getElementById('input');
             const sendBtn = document.getElementById('sendBtn');
+            const emptyState = document.getElementById('emptyState');
+            const tipCard = document.getElementById('tipCard');
+            const closeTip = document.getElementById('closeTip');
+
+            closeTip.addEventListener('click', () => {
+              tipCard.style.display = 'none';
+            });
 
             function addMessage(text, from) {
+              if (emptyState) { emptyState.style.display = 'none'; }
               const div = document.createElement('div');
               div.textContent = (from === 'user' ? 'You: ' : 'AI: ') + text;
               div.style.marginBottom = '8px';
